@@ -1,0 +1,7 @@
+.Rhistory
+.RData
+.Rproj.user/
+*_files/
+.quarto/
+data/processed/
+outputs/

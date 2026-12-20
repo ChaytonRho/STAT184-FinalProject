@@ -1,0 +1,191 @@
+---
+title: "The Geography of Solar Energy: Technological and Geographic Influences on Photovoltaic Performance"
+author: "Chayton Rhodes | 903984999"
+format:
+  pdf:
+    toc: false
+    number-sections: false
+    documentclass: article
+    papersize: letter
+    fontsize: 10pt
+    geometry: margin=0.70in
+    fig-pos: "H"
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+```{r}
+#| label: analysis-setup
+#| include: false
+
+# Reproduce all cleaning, joins, summaries, figures, and models
+# directly from the supplied raw Excel files. Keep this QMD and R
+# script in the same project root.
+source("Final_Project_Code.R", local = knitr::knit_global())
+```
+
+## 1. Introduction
+
+Solar photovoltaic (PV) facilities differ in generating performance because of both their location and equipment. Fixed-tilt arrays are stationary, while single-axis systems rotate to follow the sun. Panel materials also differ; crystalline silicon and cadmium telluride (CdTe) are the two principal material categories in this study. Understanding how these characteristics relate to output relative to installed capacity is useful for evaluating solar development and its geographic variation.
+
+**Research question:** How do solar tracking systems, panel technology, and geographic location relate to solar energy performance across the contiguous United States in 2025?
+
+This study examines plants reported in the U.S. Energy Information Administration (EIA) surveys, with one observation per PV plant and annual AC capacity factor as the outcome. It hypothesizes that single-axis plants have higher capacity factors than fixed-tilt plants, that performance differs by panel material, and that capacity factors generally decrease at higher latitudes. Facility age, capacity, and DC-to-AC ratio are additional explanatory characteristics.
+
+## 2. Data sources
+
+The four primary and supporting workbooks were published by the U.S. Energy Information Administration and downloaded on December 10, 2026. The EIA-860 annual survey provides generator and plant characteristics; the EIA-923 power plant operations survey provides actual generation for January–December 2025.
+
+**Table 1. Original datasets and relevant variables**
+
+| EIA workbook / worksheet | Rows × columns | Observation and selected variables |
+|:--|--:|:--|
+| EIA-860 Solar Technology / Operable | 8,011 × 41 | Generator; nameplate AC and DC capacity (MW), tracking, panel material, operating year |
+| EIA-860 Plant / Plant | 17,349 × 42 | Plant; state, county, latitude and longitude (degrees), plant ID |
+| EIA-923 Generation and Fuel / Page 1 | 18,889 × 97 | Plant/prime mover/fuel or reported aggregate; annual and monthly net generation (MWh), respondent frequency |
+| EIA-860 Generator / Operable | 27,919 × 73 | Generator; capacity (MW), reported uprates/derates and completion year |
+
+The Solar Technology **Retired and Canceled** sheet and the EIA-860 field directory (`LayoutY2025.xlsx`) support review of retirement dates and reporting codes. Dataset source URLs and access dates are listed in the references. Combining these surveys provides a measure of observed output and the denominator needed for capacity utilization, alongside technology and location.
+
+\newpage
+
+## 3. Data preparation and methodology
+
+### Import, selection, and quality checks
+
+The workbooks were imported using `readxl`, skipping the title rows. Identifiers were preserved as text and numeric measurements converted explicitly; blank cells and EIA period markers were treated as missing, not zero. The analysis retained photovoltaic generators (PV) and solar generation (SUN) within the 48 contiguous states and Washington, DC. State-fuel aggregate records (plant ID 99999) were removed. Composite plant/generator identifiers, plant IDs, coordinate bounds, generation measurements, and missing values were checked.
+
+To use a full-year capacity denominator, entire plants with new, retired, or non-operating PV units or unknown operating years were screened out. The general generator workbook was matched using plant and generator IDs; five additional plants were excluded for reported uprates/derates. These rules reduce, but cannot eliminate, inconsistencies between year-end capacity and capacity available throughout 2025. Technology categories were assigned from affirmative indicators. Plants with conflicting or unknown classifications were retained for broader descriptions but excluded from the main four-group comparison.
+
+### Aggregation and joining
+
+Generator capacities were summed by plant, and generator ages were weighted by AC capacity. Only plants with consistent reported tracking and material categories were assigned a uniform plant-level classification. DC capacity was summed only when all contributing measurements were valid. EIA-923 PV/SUN records were prepared at the same plant level. The aggregated tables were joined using EIA plant IDs with the plant geography table. Duplicate keys, unmatched IDs, state consistency, and final one-row-per-plant structure were checked.
+
+**Table 2. Data preparation and sample sizes**
+
+| Step | Records or plants |
+|:--|--:|
+| Solar generator records after initial cleaning | 7,173 generators / 6,572 plants |
+| Plant geography and PV generation after filtering | 17,096 / 7,155 records |
+| After capacity-change screening | 6,567 plants |
+| Matched to geography and PV generation | 6,421 plants |
+| Eligible annual sample (one negative CF excluded) | 6,420 plants |
+| Fixed tilt/single-axis and silicon/CdTe main sample | 6,133 plants |
+| Complete monthly sample for the same technologies | 887 plants |
+
+Annual capacity factor (CF) is net generation divided by maximum theoretical nameplate AC output:
+
+$$
+\mathrm{CF\ (\%)}=\frac{\text{Annual net generation (MWh)}}{\text{AC nameplate capacity (MW)}\times 8{,}760}\times 100.
+$$
+
+Monthly CF uses the actual number of hours in each month. The DC/AC ratio is total DC MW divided by total AC MW. Zero generation and unusually high CF or DC/AC values were kept in the primary analysis and flagged for sensitivity checks. Negative or above-100% annual CF and invalid coordinates were excluded. Seasonal analysis uses confirmed monthly reporters (M) with 12 valid months whose sum reconciles with annual generation within 1 MWh. AM records were not assumed to be erroneous; they were excluded from the seasonal comparison conservatively.
+
+\newpage
+
+## 4. Exploratory data analysis
+
+### Geographic distribution and latitude
+
+```{r}
+#| label: fig-geographic
+#| fig-cap: "Annual capacity factor by location and tracking system. Both panels use the same extent and color scale; values above 50% share the highest display color."
+#| out-width: "90%"
+knitr::include_graphics("outputs/figures/figure_1_geographic_performance.png")
+```
+
+The coordinate plots show broad geographic variation and unequal geographic distributions of tracking technologies. Single-axis sites are prominent in parts of the western and southern United States, while many fixed-tilt sites are located in the Northeast. Coordinates are proxies for local conditions, not direct measurements of solar resources. The different distributions motivate controlling for geography.
+
+```{r}
+#| label: fig-latitude
+#| fig-cap: "Plant-level relationships with latitude; lines show unadjusted linear trends."
+#| out-width: "90%"
+knitr::include_graphics("outputs/figures/figure_3_latitude_performance.png")
+```
+
+The unadjusted slope is negative for both fixed tilt (−0.151 percentage points per degree north) and single-axis tracking (−0.283 pp per degree). Scatter around the trend is substantial. This suggests examining geographic and technological characteristics jointly rather than attributing all differences to latitude alone.
+
+\newpage
+
+### Tracking systems and panel materials
+
+```{r}
+#| label: fig-technology
+#| fig-cap: "Distribution of annual capacity factors across the four technology groups. Group sizes are shown above each box."
+#| out-width: "90%"
+knitr::include_graphics("outputs/figures/figure_2_tracking_and_material.png")
+```
+
+Mean plant CF is higher for single-axis than fixed-tilt systems within both materials (crystalline silicon: 21.59% vs. 16.85%; CdTe: 23.24% vs. 19.89%). CdTe plants also have higher unadjusted means within both tracking groups. Distributions overlap, and the 199 fixed-tilt CdTe and 336 single-axis CdTe plants are much less numerous than the silicon groups. These are equal-plant averages, not capacity-weighted fleet averages.
+
+### Seasonal performance
+
+```{r}
+#| label: fig-seasonal
+#| fig-cap: "Mean monthly capacity factors for 887 complete-reporting plants (166 fixed tilt and 721 single-axis)."
+#| out-width: "90%"
+knitr::include_graphics("outputs/figures/figure_4_seasonal_performance.png")
+```
+
+Both groups show seasonal patterns. Single-axis tracking reaches a mean peak of 32.47% in June, versus 22.07% in July for fixed tilt. These monthly curves describe a smaller reporting subset, not the full annual sample, and cannot establish that tracking alone causes the difference.
+
+\newpage
+
+## 5. Statistical modeling
+
+Multiple linear regression estimates the association between annual CF (percentage points) and tracking, panel material, latitude, longitude, capacity-weighted age, DC/AC ratio, and log10 AC capacity. Fixed tilt and crystalline silicon are reference categories. Coordinates and facility predictors are scaled to interpretable increments. All nested models use the same 6,133 complete-case observations. Ordinary least squares gives each plant equal weight; state-clustered standard errors (48 clusters) permit within-state error correlation and unequal variances.
+
+Adjusted R-squared improves from 0.180 for technology alone to 0.236 with geography and 0.319 with facility characteristics. The full additive model is preferred for interpretation (RMSE 4.76 pp). Adding a tracking-by-latitude interaction increases adjusted R-squared only to 0.320; its estimate of −1.00 pp per 10° north has a 95% interval of −2.95 to +0.95.
+
+**Table 3. Primary regression results (95% state-clustered confidence intervals)**
+
+```{r}
+#| label: tab-regression-compact
+#| results: asis
+report_regression <- primary_regression_results %>%
+  filter(term != "(Intercept)") %>%
+  transmute(
+    Predictor = predictor,
+    `Estimate (pp)` = sprintf("%.2f", estimate_pp),
+    `95% CI (pp)` = sprintf("[%.2f, %.2f]", conf_low, conf_high),
+    `p-value` = if_else(p_value < 0.001, "<0.001", sprintf("%.3f", p_value))
+  )
+knitr::kable(report_regression, format = "pipe", align = c("l", "r", "r", "r"))
+```
+
+Holding the other measured characteristics constant, single-axis tracking is associated with +2.35 pp CF and CdTe with +0.89 pp. Geography remains relevant: moving 10° north or east is associated with lower CF. Older facilities tend to have lower CF, and larger AC capacity and higher DC/AC ratios are associated with higher CF.
+
+```{r}
+#| label: fig-diagnostics
+#| fig-cap: "Residuals versus fitted values and the normal Q-Q plot for the primary model."
+#| out-width: "86%"
+knitr::include_graphics("outputs/figures/figure_5_model_diagnostics.png")
+```
+
+Residual diagnostics show substantial spread and tail departures, so normal independent errors should not be assumed. The maximum variance inflation factor (1.44) suggests little collinearity, while 296 plants exceed the exploratory Cook's-distance threshold of 4/n. State differences account for about 7.4% of residual variation. State clustering improves uncertainty estimates but does not rule out cross-state spatial dependence.
+
+\newpage
+
+## 6. Discussion and conclusion
+
+### Interpretation and robustness
+
+The results support a positive association between single-axis tracking and annual capacity factor. Technology-only regression estimates a tracking association of +4.63 pp and a CdTe association of +2.19 pp; these shrink to +2.35 and +0.89 pp respectively when geography and facility characteristics are included. Thus, geographic placement and facility design help explain the raw differences. Lower capacity factors at higher latitudes and farther east remain evident in the full additive model, although the coordinates cannot identify the underlying weather or resource mechanisms.
+
+Excluding 49 plants flagged for zero generation, unusually high CF, or unusual DC/AC ratios yields tracking and CdTe estimates of +2.33 and +0.75 pp. Replacing coordinates with state indicators gives +2.05 and +0.54 pp, respectively. The tracking association is comparatively stable, while the material association is smaller and less robust to model specification. The DC/AC estimate increases from +0.45 to +0.84 pp per 0.1 increment after flagged plants are removed, highlighting the influence of unusual sizing observations. The interaction model does not provide clear evidence that the adjusted tracking association changes linearly with latitude.
+
+### Limitations
+
+The study is observational and covers only 2025, so the findings cannot establish whether changing equipment would cause a particular improvement. The available data do not contain solar irradiance, cloud cover, temperature, maintenance, curtailment, or directly measured operating histories. Year-end nameplate capacity is an approximation despite screening capacity changes; output at mixed-technology plants cannot be assigned to individual generators. Reported technology indicators and the smaller monthly sample introduce selection limitations. Although state-clustered intervals address within-state dependence, geographic residual clustering and omitted variables can remain. Capacity factor measures AC capacity utilization rather than panel conversion efficiency, reliability, cost, profitability, or land-use efficiency.
+
+### Conclusion
+
+Among the EIA-reported contiguous U.S. solar plants studied, single-axis tracking, panel material, and geographic location are associated with differences in electricity generation relative to installed capacity. Single-axis tracking shows the clearest and most consistent positive adjusted association; panel material shows a smaller positive association. Plant age, inverter sizing relative to panel capacity, and facility size also matter in the available data. These findings explain part, but not all, of the geographic and technological variation in solar performance and demonstrate why location and facility characteristics should be considered together.
+
+## References
+
+U.S. Energy Information Administration (EIA). (2025 reporting year). *Form EIA-860: Annual Electric Generator Report*, Schedule 2 Plant and Schedule 3 Generator and Solar Technology data, including the field layout. <https://www.eia.gov/electricity/data/eia860/>. Accessed December 10, 2026.
+
+U.S. Energy Information Administration (EIA). (2025 reporting year). *Form EIA-923: Power Plant Operations Report*, Schedules 2–5, Page 1 Generation and Fuel Data and file layout (final December 2025 data). <https://www.eia.gov/electricity/data/eia923/>. Accessed December 10, 2026.
