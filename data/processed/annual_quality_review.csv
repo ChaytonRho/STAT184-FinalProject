@@ -1,0 +1,57 @@
+"plant_id","plant_name","state","tracking_type","panel_material","annual_generation_mwh","capacity_mw","capacity_factor","dc_ac_ratio","annual_status","zero_generation","high_capacity_factor","unusual_dc_ac_ratio"
+"10823","Deer Island Treatment Plant","MA","Fixed tilt","Crystalline silicon",620.73,0.1,70.8595890410959,7,"Eligible",FALSE,TRUE,TRUE
+"50654","Steamboat Hills LP","NV","Single-axis","Crystalline silicon",0,5.6,0,1.26785714285714,"Eligible",TRUE,FALSE,FALSE
+"54569","Bayville Central Facility","NJ","Fixed tilt","Crystalline silicon",139,0.2,7.9337899543379,7,"Eligible",FALSE,FALSE,TRUE
+"54665","Steamboat II","NV","Single-axis","Crystalline silicon",0,5.5,0,1.50909090909091,"Eligible",TRUE,FALSE,FALSE
+"54666","Steamboat III","NV","Single-axis","Crystalline silicon",0,5.5,0,1.50909090909091,"Eligible",TRUE,FALSE,FALSE
+"55991","Brady","NV","Single-axis","Crystalline silicon",0,8,0,1.5,"Eligible",TRUE,FALSE,FALSE
+"56540","Galena 2 Geothermal Power Plant","NV","Single-axis","Crystalline silicon",0,3,0,1.3,"Eligible",TRUE,FALSE,FALSE
+"56814","ELACC Photovoltaic Power Facility","CA","Fixed tilt","Crystalline silicon",0,1,0,1.2,"Eligible",TRUE,FALSE,FALSE
+"56862","Bolthouse S&P and Rowen Farms Solar","CA","Single-axis","Crystalline silicon",0,1.2,0,1.5,"Eligible",TRUE,FALSE,FALSE
+"56889","PPL Renewable Energy Merck Solar","NJ","Single-axis","Crystalline silicon",0,1.7,0,1.05882352941176,"Eligible",TRUE,FALSE,FALSE
+"57280","Aqua Ingrams Mill","PA","Fixed tilt","Crystalline silicon",0,1,0,1.2,"Eligible",TRUE,FALSE,FALSE
+"57334","DE Solar 10240 Old Dowd Rd","NC","Fixed tilt","Crystalline silicon",0,1.9,0,1.15789473684211,"Eligible",TRUE,FALSE,FALSE
+"57335","DE Solar 657 Brigham Rd","NC","Fixed tilt","Crystalline silicon",0,1.3,0,1.15384615384615,"Eligible",TRUE,FALSE,FALSE
+"57747","FedEx Field Solar Facility","MD","Fixed tilt","Crystalline silicon",0,2,0,1.2,"Eligible",TRUE,FALSE,FALSE
+"57895","Improvement Dst No. 4","CA","Mixed","Crystalline silicon",0,1.1,0,1.09090909090909,"Eligible",TRUE,FALSE,FALSE
+"58017","Copper Mountain Solar 2","NV","Fixed tilt","Cadmium telluride",726034,154,53.8185672774714,1.21818181818182,"Eligible",FALSE,TRUE,FALSE
+"58028","IKEA Tejon 345","CA","Fixed tilt","Crystalline silicon",0,1.5,0,1.2,"Eligible",TRUE,FALSE,FALSE
+"58076","Edwards Air Force Base","CA","Single-axis","Crystalline silicon",0,3,0,1.11,"Eligible",TRUE,FALSE,FALSE
+"58093","BBB Corporate Headquarters","NJ","Fixed tilt","Crystalline silicon",0,1,0,1.2,"Eligible",TRUE,FALSE,FALSE
+"58095","Harmon DC Totowa NJ","NJ","Fixed tilt","Crystalline silicon",0,1.5,0,1.13333333333333,"Eligible",TRUE,FALSE,FALSE
+"58173","BMW Manufacturing Co","SC","Fixed tilt","Crystalline silicon",0,0.1,0,1.3,"Eligible",TRUE,FALSE,FALSE
+"58204","Grassland 3&4 Solar Project","CA","Dual-axis","Crystalline silicon",0,2,0,1.25,"Eligible",TRUE,FALSE,FALSE
+"58217","Grassland 1&2 Solar Project","CA","Dual-axis","Crystalline silicon",0,2,0,1.25,"Eligible",TRUE,FALSE,FALSE
+"58253","CBS Television City","CA","Fixed tilt","Crystalline silicon",0,1.6,0,1.125,"Eligible",TRUE,FALSE,FALSE
+"58504","Livingston Solar Farm","NJ","Fixed tilt","Crystalline silicon",0,1.2,0,1.16666666666667,"Eligible",TRUE,FALSE,FALSE
+"58632","Actus Lend Lease DMAFB","AZ","Single-axis","Crystalline silicon",0,3,0,1.1,"Eligible",TRUE,FALSE,FALSE
+"58708","Phoenix Airport East Economy Lot","AZ","Fixed tilt","Crystalline silicon",777,1.1,8.06351183063512,4.90909090909091,"Eligible",FALSE,FALSE,TRUE
+"58709","Phoenix Airport Rental Car Center","AZ","Fixed tilt","Crystalline silicon",4157,1.6,29.6589611872146,3.375,"Eligible",FALSE,FALSE,TRUE
+"58840","Kenansville Solar Farm, LLC","NC","Fixed tilt","Crystalline silicon",0,4.5,0,1.2,"Eligible",TRUE,FALSE,FALSE
+"59296","Northwest Ohio Wind","OH","Fixed tilt","Crystalline silicon",0,4,0,1.125,"Eligible",TRUE,FALSE,FALSE
+"59459","Hickory Ridge Landfill Solar Project","GA","Fixed tilt","Amorphous silicon",0,0.6,0,1.66666666666667,"Eligible",TRUE,FALSE,FALSE
+"59905","Merck","VA","Fixed tilt","Crystalline silicon",0,2.1,0,1.04761904761905,"Eligible",TRUE,FALSE,FALSE
+"59911","Philip Morris","VA","Fixed tilt","Crystalline silicon",0,2,0,1.2,"Eligible",TRUE,FALSE,FALSE
+"60116","BJ's Wholesale Club, Inc- Uxbridge","MA","Single-axis","Crystalline silicon",0,1,0,1.3,"Eligible",TRUE,FALSE,FALSE
+"60447","Presbyterian Senior Living Service","MD","Single-axis","Crystalline silicon",0,1,0,1.2,"Eligible",TRUE,FALSE,FALSE
+"6081","Stony Brook","MA","Fixed tilt","Cadmium telluride",0,6.9,0,1.50724637681159,"Eligible",TRUE,FALSE,FALSE
+"60841","Prudential 55 Livingston Roseland Solar","NJ","Fixed tilt","Crystalline silicon",0,1.2,0,1.33333333333333,"Eligible",TRUE,FALSE,FALSE
+"61016","Stafford St Solar 1 CSG","MA","Fixed tilt","Crystalline silicon",3322,2,18.9611872146119,3.45,"Eligible",FALSE,FALSE,TRUE
+"61018","Stafford St Solar 3 CSG","MA","Fixed tilt","Crystalline silicon",1705,1,19.4634703196347,6.9,"Eligible",FALSE,FALSE,TRUE
+"61187","Century Drive Solar Farm","NC","Fixed tilt","Crystalline silicon",0,1,0,1.3,"Eligible",TRUE,FALSE,FALSE
+"61309","IKEA Grand Prairie Rooftop PV System","TX","Fixed tilt","Crystalline silicon",0,1.2,0,1.08333333333333,"Eligible",TRUE,FALSE,FALSE
+"61628","Kilroy Solar","CA","Fixed tilt","Crystalline silicon",6346,1.1,65.857202158572,1.18181818181818,"Eligible",FALSE,TRUE,FALSE
+"61636","DG Webster LLC CSG","MA","Fixed tilt","Crystalline silicon",2097,1.3,18.4141201264489,5.15384615384615,"Eligible",FALSE,FALSE,TRUE
+"62225","Hunterdon Health System Solar Project","NJ","Fixed tilt","Crystalline silicon",0,1.5,0,1.33333333333333,"Eligible",TRUE,FALSE,FALSE
+"63376","Phelan Pinon Hills CSD Solar","CA","Mixed","Crystalline silicon",0,1.2,0,1.25,"Eligible",TRUE,FALSE,FALSE
+"63491","North Valley","NV","Single-axis","Crystalline silicon",0,5.5,0,1.50909090909091,"Eligible",TRUE,FALSE,FALSE
+"63510","Walnut Unified School District Walnut HS","CA","Fixed tilt","Crystalline silicon",0,1.8,0,1.22222222222222,"Eligible",TRUE,FALSE,FALSE
+"63689","Red Lake Falls Community Hybrid","MN","Fixed tilt","Crystalline silicon",713,1,8.13926940639269,5.5,"Eligible",FALSE,FALSE,TRUE
+"64418","Big Bear","CA","Fixed tilt","Crystalline silicon",0,5.5,0,1.10909090909091,"Eligible",TRUE,FALSE,FALSE
+"65772","Big Bend Floating Solar I","FL","Fixed tilt","Mixed",-2,1,-0.0228310502283105,1.3,"Negative annual net generation",FALSE,FALSE,FALSE
+"66049","Salvation Army Solar","NJ","Fixed tilt","Crystalline silicon",0,1.1,0,1.36363636363636,"Eligible",TRUE,FALSE,FALSE
+"66159","Cape Girardeau Renewable Energy Center","MO","Fixed tilt","Crystalline silicon",1543,1.2,14.6784627092846,5.41666666666667,"Eligible",FALSE,FALSE,TRUE
+"66466","Blue Skies Solar, LLC","CA","Fixed tilt","Other",0,1,0,1.1,"Eligible",TRUE,FALSE,FALSE
+"68162","Coventry Solar Site 2","NY","Fixed tilt","Crystalline silicon",0,5,0,1.52,"Eligible",TRUE,FALSE,FALSE
+"68163","Coventry Solar Site 3","NY","Fixed tilt","Crystalline silicon",0,5,0,1.52,"Eligible",TRUE,FALSE,FALSE
+"69076","342 Circuit","MA","Fixed tilt","Crystalline silicon",0,1,0,1.8,"Eligible",TRUE,FALSE,FALSE
