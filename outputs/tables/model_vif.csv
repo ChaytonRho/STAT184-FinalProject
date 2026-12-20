@@ -1,0 +1,8 @@
+"term","predictor","vif"
+"tracking_typeSingle-axis","Single-axis vs. fixed tilt",1.36415027140332
+"panel_materialCadmium telluride","CdTe vs. crystalline silicon",1.08900349281696
+"latitude_10","Latitude (+10 degrees north)",1.38342577542861
+"longitude_10","Longitude (+10 degrees east)",1.21460369308493
+"age_10","Plant age (+10 years)",1.25035179649122
+"dc_ac_01","DC/AC ratio (+0.1)",1.03635130755203
+"log10_capacity","AC capacity (10-fold increase)",1.44146075245533

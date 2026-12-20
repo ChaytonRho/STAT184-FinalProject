@@ -1,0 +1,8 @@
+"metric","value"
+"Plants",6133
+"State clusters",48
+"Predicted CF below 0 or above 100 percent",0
+"Cook's distance above 4/n",296
+"High leverage above 2p/n",395
+"Maximum VIF",1.44146075245533
+"Residual variation between state means (percent)",7.39858142036618

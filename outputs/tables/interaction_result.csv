@@ -1,0 +1,2 @@
+"model","term","estimate_pp","std_error","conf_low","conf_high","p_value","plants","state_clusters","predictor"
+"4: Tracking-latitude interaction","tracking_typeSingle-axis:latitude_10",-1.00185980552713,0.970019352325011,-2.95328703570126,0.949567424647001,0.306971478985755,6133,48,"Tracking x latitude (+10 degrees)"
